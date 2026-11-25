@@ -10,10 +10,11 @@
   cursor:url(../img/hammer-cursor.png) 8 8,pointer}
 
 /* 구멍 하나: 뒤쪽 구멍 그림 → 반짝임 → 두더지 → 앞쪽 흙 테두리 → 흙 튀김 → 망치 */
-.hole{position:relative;aspect-ratio:1/.9;container-type:inline-size}
+.hole{position:relative;aspect-ratio:1/.9;container-type:inline-size;isolation:isolate}
+.hole.hit,.hole.no{z-index:3}
 .hole-back,.hole-front{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;user-select:none}
 .hole-front{z-index:2}
-.win{position:absolute;left:8.2%;right:11.8%;top:-50%;bottom:23.6%;overflow:hidden;z-index:1}
+.win{position:absolute;left:8.2%;right:11.8%;top:-50%;bottom:23.6%;clip-path:inset(-300% -40% 0 -40%);z-index:1}
 .mole{position:absolute;left:0;right:0;bottom:0;padding:0;border:0;background:none;cursor:inherit;pointer-events:none;
   transform:translateY(calc(var(--sink) + 104%));transition:transform .24s cubic-bezier(.3,1.45,.5,1)}
 .up .mole{transform:translateY(var(--sink));pointer-events:auto}
