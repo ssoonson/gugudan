@@ -1,0 +1,46 @@
+/* 설정·결과: 나무 테두리 크림 간판 */
+.ov{position:fixed;inset:0;z-index:5;display:none;justify-items:center;align-items:center;overflow-y:auto;padding:24px 12px;background:rgba(36,70,20,.35);backdrop-filter:blur(3px)}
+.ov.on{display:grid}
+.card{position:relative;width:min(100%,560px);padding:22px clamp(16px,4vw,26px);border-radius:32px;border:12px solid transparent;background:linear-gradient(#fffaf0,#fbecc4) padding-box,linear-gradient(#e7a35c,#b66d2d) border-box;box-shadow:0 0 0 3px var(--bark),inset 0 2px 6px rgba(120,70,20,.3),0 18px 40px rgba(20,40,5,.45)}
+.hero{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:14px;border-bottom:3px dashed var(--cream-d)}
+.hero-mole{flex:none;width:96px;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.title{font-size:clamp(30px,7vw,42px);font-weight:400;line-height:1.05;margin:0;color:var(--berry);text-shadow:0 3px 0 rgba(158,18,53,.18)}
+.rule{margin:8px 0 0;font-size:16px;color:var(--ink-soft)}
+.card h2{font-size:24px;font-weight:400;margin-top:0;margin-bottom:10px;line-height:1.1;color:var(--bark)}
+.lab{margin-top:18px;margin-bottom:8px;font-size:18px;color:var(--bark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:56px;min-height:50px;padding:0 14px;border-radius:16px;border:3px solid var(--wood);background:#fff;color:var(--bark);cursor:pointer;font-size:20px;box-shadow:0 3px 0 var(--wood)}
+.chip:hover{background:#fff8e4}
+.chip[aria-pressed=true]{background:linear-gradient(#74cf45,#45a52a);border-color:var(--leaf-d);color:#fff;text-shadow:0 1px 0 rgba(30,80,10,.5);box-shadow:0 3px 0 var(--leaf-d)}
+.row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.note{text-wrap:pretty;font-size:15px;color:var(--ink-soft);margin-top:14px;margin-bottom:0}
+.note.center{text-align:center}
+.big{font-size:clamp(68px,18vw,96px);line-height:1;text-align:center;margin-top:6px;margin-bottom:0;color:var(--berry);text-shadow:0 4px 0 rgba(158,18,53,.2);font-variant-numeric:tabular-nums}
+.big small{font-size:28px}
+.stars{display:flex;justify-content:center;gap:8px;margin-top:8px;margin-bottom:8px}
+.stars svg{width:58px;height:58px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.msg{text-align:center;font-size:26px;margin-top:0;margin-bottom:0;color:var(--bark)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.sum div{background:#fff;border:3px solid var(--cream-d);border-radius:16px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.3;color:var(--ink-soft)}
+.sum b{display:block;font-size:26px;font-weight:400;color:var(--ink)}
+.wr{list-style:none;padding:0;margin-top:0;margin-bottom:0;display:flex;flex-wrap:wrap;gap:8px}
+.wr li{background:#fff;border:3px solid var(--cream-d);border-radius:14px;padding:6px 12px;font-size:20px;white-space:nowrap}
+@media(max-width:460px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.medal{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;color:var(--bark);margin-bottom:4px}
+.medal svg,.medal img{width:auto;height:60px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+
+/* 레벨 업 축하 */
+.levelup{position:fixed;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+.levelup.on{visibility:visible}
+.lu-card{display:grid;justify-items:center;gap:2px;padding:16px 44px 20px;border-radius:32px;border:12px solid transparent;background:linear-gradient(#fffaf0,#fbecc4) padding-box,linear-gradient(#e7a35c,#b66d2d) border-box;box-shadow:0 0 0 3px var(--bark),0 24px 50px rgba(20,40,5,.45);opacity:0}
+.levelup.on .lu-card{animation:luIn 1.7s cubic-bezier(.2,1.2,.4,1) forwards}
+.lu-icon img,.lu-icon svg{height:120px;width:auto;display:block}
+.lu-title{font-weight:400;font-size:clamp(46px,9vw,72px);line-height:1;color:var(--berry);text-shadow:0 4px 0 rgba(158,18,53,.2)}
+.lu-sub{font-size:24px;color:var(--bark)}
+.lu-bonus{margin-top:8px;padding:4px 16px;border-radius:99px;background:linear-gradient(#74cf45,#45a52a);color:#fff;font-size:18px;text-shadow:0 1px 0 rgba(30,80,10,.5)}
+.confetti{position:absolute;left:50%;top:50%}
+.confetti i{position:absolute;width:calc(18px * var(--s));height:calc(11px * var(--s));background:var(--c);border-radius:70% 0 70% 0;opacity:0}
+.levelup.on .confetti i{animation:conf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes luIn{0%{opacity:0;transform:scale(.4) rotate(-6deg)}18%{opacity:1;transform:scale(1.06) rotate(2deg)}30%{transform:scale(1) rotate(0)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92) translateY(-24px)}}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 120px)) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.levelup.on .lu-card{animation:none;opacity:1}.confetti{display:none}}

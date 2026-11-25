@@ -1,0 +1,65 @@
+/* 게임판: Canva로 그린 울타리 흙밭, 구멍, 두더지, 망치 */
+
+/* 울타리 흙밭: 그림을 9조각으로 늘려 써서 어떤 화면 비율에서도 기둥과 통나무가 찌그러지지 않는다 */
+.yard-wrap{width:min(100%,1000px,calc((100svh - 300px) * 0.98));min-width:min(100%,320px);container-type:inline-size;margin-top:4px;filter:drop-shadow(0 12px 16px rgba(40,70,10,.35))}
+.yard{border-style:solid;border-color:transparent;
+  border-width:calc(96 / 1034 * 100cqw) calc(78 / 1034 * 100cqw) calc(114 / 1034 * 100cqw) calc(80 / 1034 * 100cqw);
+  border-image-source:url(../img/yard.webp);border-image-slice:96 78 114 80;border-image-repeat:stretch;
+  background:#5b3a22 url(../img/dirt.webp) center top/36cqw auto repeat;background-clip:padding-box}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));container-type:inline-size;column-gap:4cqw;padding:12cqw 2cqw 1cqw;box-shadow:inset 0 10px 18px rgba(30,15,5,.45),inset 0 -6px 12px rgba(30,15,5,.25);
+  cursor:url(../img/hammer-cursor.png) 8 8,pointer}
+
+/* 구멍 하나: 뒤쪽 구멍 그림 → 반짝임 → 두더지 → 앞쪽 흙 테두리 → 흙 튀김 → 망치 */
+.hole{position:relative;aspect-ratio:1/.9;container-type:inline-size}
+.hole-back,.hole-front{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;user-select:none}
+.hole-front{z-index:2}
+.win{position:absolute;left:8.2%;right:11.8%;top:-50%;bottom:23.6%;overflow:hidden;z-index:1}
+.mole{position:absolute;left:0;right:0;bottom:0;padding:0;border:0;background:none;cursor:inherit;pointer-events:none;
+  transform:translateY(calc(var(--sink) + 104%));transition:transform .24s cubic-bezier(.3,1.45,.5,1)}
+.up .mole{transform:translateY(var(--sink));pointer-events:auto}
+.mole img{display:block;width:100%;user-select:none;-webkit-user-drag:none}
+.num{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);display:grid;place-items:center;padding-top:.05em;
+  font-size:21cqw;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+/* 맞힘: 웃는 얼굴(그림 교체), 금빛, 빨간 숫자 */
+.hit .num{color:var(--berry)}
+.hit .mole{animation:bonk .32s}
+.burst{position:absolute;left:-4%;right:-4%;top:-58%;bottom:18%;opacity:0;pointer-events:none;transform:scale(.6)}
+.burst svg{width:100%;height:100%;overflow:visible}
+.hit .burst{animation:burst .7s ease-out forwards}
+
+/* 틀림: 흔들기 / 정답 두더지는 금빛 테두리로 알려 준다 */
+.no .mole{animation:shake .35s}
+.no .mole img{filter:saturate(.55) brightness(.92)}
+.hint .mole img{filter:drop-shadow(0 0 5px #ffd23a) drop-shadow(0 0 12px #ffc400)}
+.hint .num{color:var(--berry)}
+
+/* 올라올 때 흙이 튄다 */
+.dust{position:absolute;left:48%;top:76.4%;z-index:3;pointer-events:none}
+.dust i{position:absolute;width:5cqw;height:5cqw;border-radius:50%;background:#8a5a36;opacity:0}
+.dust i:nth-child(1){--dx:-26cqw;--dy:-4cqw}.dust i:nth-child(2){--dx:-13cqw;--dy:-12cqw}.dust i:nth-child(3){--dx:14cqw;--dy:-11cqw}.dust i:nth-child(4){--dx:26cqw;--dy:-3cqw;width:4cqw;height:4cqw}
+.up .dust i{animation:puff .5s ease-out}
+
+/* 망치(Canva 그림): 손잡이 끝을 축으로 내려친다 */
+.hammer{position:absolute;z-index:3;left:55%;top:-50%;width:48%;opacity:0;pointer-events:none;transform-origin:88% 95%;filter:drop-shadow(0 5px 4px rgba(0,0,0,.3))}
+.hit .hammer,.no .hammer{animation:swing .5s cubic-bezier(.3,.7,.3,1)}
+
+/* 떠오르는 점수 */
+.plus{position:absolute;left:64%;top:-48%;z-index:4;color:var(--gold);font-size:19cqw;line-height:1;pointer-events:none;white-space:nowrap;
+  text-shadow:0 3px 0 #7a3d08,3px 0 0 #7a3d08,-3px 0 0 #7a3d08,0 -3px 0 #7a3d08,2px 2px 0 #7a3d08,-2px 2px 0 #7a3d08,2px -2px 0 #7a3d08,-2px -2px 0 #7a3d08,0 7px 10px rgba(0,0,0,.4);animation:rise .9s cubic-bezier(.2,.8,.3,1) forwards}
+.plus.cb{left:0;top:-72%;font-size:11cqw;color:#fff;text-shadow:0 2px 0 var(--berry-d),2px 0 0 var(--berry-d),-2px 0 0 var(--berry-d),0 -2px 0 var(--berry-d),0 6px 8px rgba(0,0,0,.3)}
+
+@keyframes bonk{40%{scale:1.06 .9}}
+@keyframes shake{25%{translate:-7% 0}75%{translate:7% 0}}
+@keyframes burst{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes swing{0%{opacity:0;rotate:15deg}18%{opacity:1;rotate:15deg}48%{rotate:-55deg}66%{rotate:-47deg}85%{opacity:1}100%{opacity:0;rotate:-47deg}}
+@keyframes rise{from{transform:translateY(6px) scale(.7)}25%{transform:translateY(0) scale(1.08)}to{transform:translateY(-34px) scale(1);opacity:0}}
+@keyframes puff{0%{opacity:.95;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2)}}
+
+@media(max-aspect-ratio:4/5){.board{column-gap:2cqw;row-gap:9cqw;padding-top:16cqw}}
+@media(prefers-reduced-motion:reduce){
+  .mole{transition-duration:.06s}
+  .hit .mole,.no .mole,.hit .hammer,.no .hammer,.up .dust i{animation:none}
+  .hit .burst{animation:none;opacity:1;transform:none}
+  .plus{animation:none;opacity:0}
+}

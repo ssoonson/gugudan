@@ -1,0 +1,46 @@
+/* 공통: 농장 색, 글꼴, 배경 풍경, 화면 배치, 버튼 */
+:root{
+  color-scheme:light;
+  --sky:#4fb2ef;
+  --grass:#7cc84a;--grass-d:#3f8a24;
+  --wood:#d08a46;--wood-l:#eab06b;--wood-d:#9a5a26;--bark:#6a3a18;--bark-d:#4e2a10;
+  --cream:#fff6dc;--cream-d:#f2deb0;
+  --dirt:#6e4426;--dirt-d:#4f2e16;
+  --berry:#d61f4f;--berry-d:#9e1235;
+  --gold:#ffd23a;--gold-d:#d99a00;
+  --leaf:#58b83a;--leaf-d:#2f7a1c;
+  --ink:#4a2a12;--ink-soft:#7a5434;
+  --shadow:0 8px 18px rgba(46,62,14,.28);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 "Jua",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:var(--sky)}
+::selection{background:var(--gold);color:var(--bark-d)}
+button{font:inherit;touch-action:manipulation;color:inherit}
+:is(button,[tabindex]):focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--berry)}
+
+/* 농장 배경(Canva 그림). 레벨이 오를수록 해가 기울어 노을빛이 덮인다 (level.js가 body[data-level]을 바꾼다) */
+body{--dusk:0;--noon:0}
+body[data-level="3"]{--noon:1}
+body[data-level="4"]{--dusk:.55}
+body[data-level="5"]{--dusk:1}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;background:#8fd3f7 url(../img/bg.webp) center bottom/cover no-repeat}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0,rgba(255,250,210,.55),transparent 55%);opacity:var(--noon);transition:opacity 2s ease}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(110,70,170,.5),rgba(255,140,80,.45) 45%,rgba(255,170,90,.18));mix-blend-mode:multiply;opacity:var(--dusk);transition:opacity 2.2s ease}
+
+/* 화면 배치: 간판 → 정보 알약 → 흙밭 */
+.stage{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px);padding:clamp(10px,2vh,22px) 12px 20px}
+
+/* 나무 버튼 */
+.btn{min-height:48px;padding:0 20px;border-radius:16px;border:3px solid var(--wood-d);background:var(--cream);color:var(--bark);cursor:pointer;font-size:18px;white-space:nowrap;box-shadow:0 4px 0 var(--wood-d),0 6px 12px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#fffbe9}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wood-d),0 3px 6px rgba(0,0,0,.18)}
+.btn.main{background:linear-gradient(#74cf45,#45a52a);border-color:var(--leaf-d);color:#fff;font-size:24px;min-height:60px;flex:1;text-shadow:0 2px 0 rgba(30,80,10,.45);box-shadow:0 5px 0 var(--leaf-d),0 8px 16px rgba(0,0,0,.2)}
+.btn.main:hover{background:linear-gradient(#7fd94f,#4cae2f)}
+.btn.main:active{box-shadow:0 2px 0 var(--leaf-d),0 4px 8px rgba(0,0,0,.2)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* 화면 읽기 프로그램에만 들리는 안내 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(prefers-reduced-motion:reduce){.scene::before,.scene::after{transition:none}}

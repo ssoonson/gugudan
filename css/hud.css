@@ -1,0 +1,73 @@
+/* 위쪽: 나무 간판 문제판, 정보 알약(에너지·점수·콤보), 오른쪽 위 버튼, 알림 */
+
+/* 오른쪽 위 버튼 */
+.corner{position:absolute;top:clamp(10px,2vh,20px);right:clamp(10px,2vw,22px);display:flex;gap:10px;z-index:3}
+.cbtn{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;border:3px solid var(--wood-d);background:linear-gradient(var(--cream),var(--cream-d));color:var(--bark);cursor:pointer;box-shadow:0 4px 0 var(--wood-d),0 6px 12px rgba(0,0,0,.2)}
+.cbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wood-d)}
+.cbtn svg{width:30px;height:30px}
+.cbtn.word{width:auto;padding:0 16px;font-size:20px}
+#soundBtn .off{display:none}
+#soundBtn[aria-pressed=false] .on{display:none}
+#soundBtn[aria-pressed=false] .off{display:inline}
+#stop{display:none}
+.playing #stop{display:grid}
+.cbtn[hidden]{display:none}
+
+/* 나무 간판(Canva 그림) 위에 문제 글자를 얹는다 */
+.sign{position:relative;width:min(560px,calc(100% - 150px));container-type:inline-size;filter:drop-shadow(0 8px 10px rgba(40,60,10,.3))}
+.sign-art{display:block;width:100%;user-select:none;pointer-events:none}
+.tab{position:absolute;left:42.8%;width:17.7%;top:1.6%;height:15%;display:grid;place-items:center;font-size:3.3cqw;color:var(--cream);text-shadow:0 2px 0 var(--bark-d);white-space:nowrap}
+.rays{position:absolute;top:58%;width:clamp(34px,5vw,56px);translate:0 -50%}
+.rays.l{right:100%;margin-right:4px}
+.rays.r{left:100%;margin-left:4px}
+.q{position:absolute;left:5.1%;right:5.4%;top:28.5%;bottom:13%;display:grid;place-items:center;text-align:center;color:var(--berry);font-size:15cqw;line-height:1;padding-top:.06em;letter-spacing:.02em;text-shadow:0 .05em 0 #8e0f33,0 .09em .06em rgba(80,10,30,.25);font-variant-numeric:tabular-nums}
+.toast{position:absolute;right:-3%;bottom:-16%;background:var(--berry);color:#fff;font-size:20px;padding:4px 16px;border-radius:99px;border:3px solid #fff;letter-spacing:0;text-shadow:none;box-shadow:0 4px 10px rgba(158,18,53,.35);opacity:0;transform:translateY(8px) scale(.8);transition:.25s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{opacity:1;transform:none}
+
+/* 정보 알약 */
+.hud{display:flex;gap:12px 34px;flex-wrap:wrap;justify-content:center;width:min(1000px,100%);padding-left:18px}
+.pill{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 18px 4px 40px;border-radius:99px;background:linear-gradient(#7d4a22,#5c3214);border:4px solid var(--wood-l);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,255,255,.15),var(--shadow)}
+.badge{position:absolute;left:-20px;top:50%;translate:0 -50%;width:56px;height:56px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.badge svg,.badge img{width:100%;height:100%;object-fit:contain;display:block}
+.pill-label{font-size:16px;opacity:.9;white-space:nowrap}
+.val{font-weight:400;font-size:30px;line-height:1;min-width:1.4em;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.energy{flex:1 1 260px;max-width:380px}
+.energy .val{font-size:22px;min-width:2.8em}
+.track{flex:1;height:20px;border-radius:99px;background:#3a1e0a;border:2px solid #2a1606;overflow:hidden;transition:box-shadow .2s}
+.track i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(#8fe35a,#4fb52c);box-shadow:inset 0 3px 0 rgba(255,255,255,.35);transition:width .12s linear}
+.energy.mid .track i{background:linear-gradient(#ffe36a,#f5b400)}
+.energy.low .track i{background:linear-gradient(#ff8a6a,#e5332a);animation:blink .5s infinite alternate}
+.energy.gain .track{box-shadow:0 0 0 4px #b6f08a}
+.energy.loss .track{box-shadow:0 0 0 4px #ff9a7a}
+@keyframes blink{to{opacity:.55}}
+.combo .val{color:#c9a37a}
+.combo.hot{border-color:var(--gold);animation:hot .9s ease-in-out infinite alternate}
+@keyframes hot{from{box-shadow:0 0 0 3px rgba(255,210,58,.35),0 0 10px rgba(255,190,40,.5),var(--shadow)}to{box-shadow:0 0 0 5px rgba(255,210,58,.6),0 0 26px rgba(255,170,30,.85),var(--shadow)}}
+
+/* 레벨 알약: 자라는 식물 아이콘 + 다음 레벨까지 막대 */
+.badge.grow-icon{width:60px;height:60px;left:-22px}
+.lvbox{display:grid;gap:5px}
+.lvtop{display:flex;align-items:baseline;gap:8px}
+.lvbar{display:block;width:84px;height:8px;border-radius:99px;background:#3a1e0a;overflow:hidden}
+.lvbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffe36a,#ffb400);transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.level.max .lvbar i{background:linear-gradient(90deg,#6cbf3d,#ffd23a,#ff8fb8)}
+.level.max{border-color:var(--gold)}
+.combo.on .val{color:var(--gold)}
+.combo.on{border-color:var(--gold)}
+.combo.pop{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.12)}}
+
+@media(max-width:640px){
+  .sign{width:calc(100% - 24px);margin-top:76px}
+  .rays{display:none}
+  .hud{gap:12px 26px}
+  .energy{flex-basis:100%;max-width:none;order:-1}
+  .hud .pill:not(.energy){flex:1 1 0;padding-right:12px}
+  .hud .pill:not(.energy) .pill-label{display:none}
+  .lvbar{width:44px}
+  .badge.grow-icon{width:50px;height:50px;left:-18px}
+  .pill{min-height:48px;padding-left:36px}
+  .badge{width:48px;height:48px;left:-16px}
+  .val{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.energy.low .track i,.combo.pop,.combo.hot{animation:none}}

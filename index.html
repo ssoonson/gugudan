@@ -1,41 +1,105 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>구구단 마스터</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Noto Sans KR', sans-serif;
-      }
-      .font-jua {
-        font-family: 'Jua', sans-serif;
-      }
-      /* Custom animation for shaking on error */
-      @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        25% { transform: translateX(-5px); }
-        75% { transform: translateX(5px); }
-      }
-      .animate-shake {
-        animation: shake 0.2s ease-in-out 3;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
-    "recharts": "https://aistudiocdn.com/recharts@^3.5.1"
-  }
-}
-</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>곱셈구구 두더지 잡기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/screens.css">
 </head>
-  <body class="bg-slate-50 text-slate-900 overflow-hidden">
-    <div id="root"></div>
-  </body>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="glowg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a0" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd23a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe56a"/><stop offset="1" stop-color="#f5b400"/></linearGradient>
+</defs></svg>
+
+<div class="scene" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+<div class="corner">
+<button class="cbtn word" id="stop" type="button">그만</button>
+<button class="cbtn" id="soundBtn" type="button" aria-label="소리" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="on" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 11.5a6 6 0 0 1 0 9"/><path d="M24.5 8a11 11 0 0 1 0 16"/></g><path class="off" d="M21 12l7 8m0-8l-7 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<button class="cbtn" id="fsBtn" type="button" aria-label="전체 화면"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></svg></button>
+</div>
+
+<div class="sign">
+<svg class="rays l" viewBox="0 0 60 90" aria-hidden="true"><g stroke="#ffd21f" stroke-width="9" stroke-linecap="round"><path d="M46 18 L18 6"/><path d="M44 46 L10 46"/><path d="M46 74 L18 86"/></g></svg>
+<svg class="rays r" viewBox="0 0 60 90" aria-hidden="true"><g stroke="#ffd21f" stroke-width="9" stroke-linecap="round"><path d="M14 18 L42 6"/><path d="M16 46 L50 46"/><path d="M14 74 L42 86"/></g></svg>
+<img class="sign-art" src="img/sign.webp" alt="">
+<span class="tab">구구단 게임</span>
+<div class="q" id="q" aria-live="polite">? × ? = ?<span class="toast" id="toast"></span></div>
+</div>
+
+<div class="hud">
+<div class="pill level" id="levelPill">
+<span class="badge grow-icon" id="levelIcon" aria-hidden="true"></span>
+<span class="lvbox"><span class="lvtop"><span class="pill-label">레벨</span><b class="val" id="levelN">1</b></span><span class="lvbar" role="progressbar" aria-label="다음 레벨까지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="levelMeter"><i id="levelBar"></i></span></span>
+</div>
+<div class="pill energy" id="energy">
+<span class="badge" aria-hidden="true"><img src="img/icon-bolt.webp" alt=""></span>
+<span class="pill-label">에너지</span>
+<div class="track" role="meter" aria-label="에너지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="meter"><i id="bar"></i></div>
+<b class="val sec" id="sec">100%</b>
+</div>
+<div class="pill">
+<span class="badge" aria-hidden="true"><img src="img/icon-star.webp" alt=""></span>
+<span class="pill-label">점수</span><b class="val" id="score">0</b>
+</div>
+<div class="pill combo" id="combo">
+<span class="badge" aria-hidden="true"><img src="img/icon-hammer.webp" alt=""></span>
+<span class="pill-label">콤보</span><b class="val" id="comboN">0</b>
+</div>
+</div>
+
+<div class="yard-wrap"><div class="yard"><div class="board" id="board"></div></div></div>
+
+<div class="levelup" id="levelup" aria-hidden="true">
+<div class="confetti" id="confetti"></div>
+<div class="lu-card"><span class="lu-icon" id="luIcon"></span><b class="lu-title">레벨 업!</b><span class="lu-sub" id="luSub">레벨 2 · 떡잎</span><span class="lu-bonus">에너지 +20</span></div>
+</div>
+<p class="sr" id="announce" aria-live="assertive"></p>
+
+<div class="ov on" id="setup">
+<div class="card">
+<div class="hero">
+<img class="hero-mole" src="img/mole-straw.webp" alt="">
+<div class="hero-text"><h1 class="title">곱셈구구<br>두더지 잡기</h1><p class="rule">정답 팻말을 든 두더지를 콩! 맞힐수록 레벨이 올라가요.</p></div>
+</div>
+<h2>몇 단을 연습할까요?</h2>
+<div class="chips" id="dans"></div>
+<div class="lab">두더지 빠르기</div>
+<div class="chips" id="speeds"></div>
+<div class="lab">소리</div>
+<div class="chips">
+<button class="chip" type="button" id="snd">효과음</button>
+<button class="chip" type="button" id="rd">문제 읽어 주기</button>
+</div>
+<div class="row"><button class="btn main" type="button" id="go">시작!</button></div>
+<p class="note" id="bestNote"></p>
+</div>
+</div>
+
+<div class="ov" id="result">
+<div class="card">
+<div class="medal" id="rLevel"></div>
+<p class="big" id="rScore">0<small>점</small></p>
+<div class="stars" id="rStars"></div>
+<p class="msg" id="rMsg"></p>
+<div class="sum" id="rSum"></div>
+<p class="note center" id="rBest"></p>
+<div class="lab">다시 연습해 볼 문제</div>
+<ul class="wr" id="rWrong"></ul>
+<div class="row">
+<button class="btn main" type="button" id="again">한 번 더!</button>
+<button class="btn" type="button" id="change">단 바꾸기</button>
+</div>
+</div>
+</div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
 </html>

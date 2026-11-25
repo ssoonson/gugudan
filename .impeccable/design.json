@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T13:40:00Z",
+  "title": "Design System: 곱셈구구 두더지 잡기",
+  "extensions": {
+    "colorMeta": {
+      "berry": { "role": "primary", "displayName": "Berry", "tonalRamp": ["#4a0717", "#6e0c24", "#9e1235", "#c01a44", "#d61f4f", "#e75a7e", "#f3a1b5", "#fbe0e7"] },
+      "leaf": { "role": "secondary", "displayName": "Leaf", "tonalRamp": ["#123d09", "#1f5a12", "#2f7a1c", "#45a52a", "#58b83a", "#7fd94f", "#b6f08a", "#e6f9d6"] },
+      "gold": { "role": "tertiary", "displayName": "Sunflower Gold", "tonalRamp": ["#5a3e00", "#8a6000", "#d99a00", "#f5b400", "#ffd23a", "#ffe36a", "#fff0a8", "#fffbe0"] },
+      "wood": { "role": "neutral", "displayName": "Fence Wood", "tonalRamp": ["#4e2a10", "#6a3a18", "#9a5a26", "#b66d2d", "#d08a46", "#eab06b", "#f4d2a4", "#fbeedb"] },
+      "cream": { "role": "neutral", "displayName": "Sign Cream", "tonalRamp": ["#6b5a33", "#9a8558", "#c9b07a", "#f2deb0", "#fbecc4", "#fff6dc", "#fffaf0", "#ffffff"] },
+      "dirt": { "role": "neutral", "displayName": "Field Dirt", "tonalRamp": ["#24150b", "#3a200e", "#4f2e16", "#6e4426", "#8a5a36", "#a8784f", "#c9a37a", "#e6d2b8"] }
+    },
+    "shadows": [
+      { "name": "toy-soft", "value": "0 8px 18px rgba(46,62,14,.28)", "purpose": "나무 부품과 알약 아래 부드러운 그림자" },
+      { "name": "button-lip", "value": "0 4px 0 #9a5a26, 0 6px 12px rgba(0,0,0,.18)", "purpose": "누르는 버튼의 나무 입술. 누르면 1px로 줄고 3px 내려간다" },
+      { "name": "wood-bevel", "value": "inset 0 3px 0 rgba(255,255,255,.4), inset 0 -4px 0 rgba(0,0,0,.18)", "purpose": "나무 판의 두께" }
+    ],
+    "motion": [
+      { "name": "mole-pop", "value": "transform .24s cubic-bezier(.3,1.45,.5,1)", "purpose": "두더지가 구멍에서 쏙 올라오는 한 번의 탄성 동작" },
+      { "name": "hammer-swing", "value": "swing .5s cubic-bezier(.3,.7,.3,1)", "purpose": "맞히거나 틀릴 때 망치가 내려친다" },
+      { "name": "score-rise", "value": "rise .9s cubic-bezier(.2,.8,.3,1)", "purpose": "+10, 콤보 글자가 떠오른다" }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "640px" },
+      { "name": "portrait", "value": "max-aspect-ratio: 4/5" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "시작!, 한 번 더! 같은 주된 행동",
+      "html": "<button class=\"ds-btn-primary\">시작!</button>",
+      "css": ".ds-btn-primary{min-height:60px;padding:0 28px;border-radius:16px;border:3px solid #2f7a1c;background:linear-gradient(#74cf45,#45a52a);color:#fff;font:24px Jua,system-ui,sans-serif;text-shadow:0 2px 0 rgba(30,80,10,.45);box-shadow:0 5px 0 #2f7a1c,0 8px 16px rgba(0,0,0,.2);cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-primary:hover{background:linear-gradient(#7fd94f,#4cae2f)}.ds-btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 #2f7a1c}.ds-btn-primary:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px #d61f4f}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "단 바꾸기 같은 보조 행동",
+      "html": "<button class=\"ds-btn-secondary\">단 바꾸기</button>",
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 20px;border-radius:16px;border:3px solid #9a5a26;background:#fff6dc;color:#6a3a18;font:18px Jua,system-ui,sans-serif;box-shadow:0 4px 0 #9a5a26,0 6px 12px rgba(0,0,0,.18);cursor:pointer}.ds-btn-secondary:hover{background:#fffbe9}.ds-btn-secondary:active{transform:translateY(3px);box-shadow:0 1px 0 #9a5a26}.ds-btn-secondary:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px #d61f4f}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "설정의 단·빠르기·감점 선택",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">3단</button><button class=\"ds-chip\" aria-pressed=\"true\">7단</button>",
+      "css": ".ds-chip{min-width:56px;min-height:50px;padding:0 14px;margin:4px;border-radius:16px;border:3px solid #d08a46;background:#fff;color:#6a3a18;font:20px Jua,system-ui,sans-serif;box-shadow:0 3px 0 #d08a46;cursor:pointer}.ds-chip:hover{background:#fff8e4}.ds-chip[aria-pressed=true]{background:linear-gradient(#74cf45,#45a52a);border-color:#2f7a1c;color:#fff;box-shadow:0 3px 0 #2f7a1c}"
+    },
+    {
+      "name": "HUD Pill",
+      "kind": "custom",
+      "refersTo": "hud-pill",
+      "description": "점수·콤보·에너지를 보여 주는 나무 알약",
+      "html": "<div class=\"ds-pill\"><span class=\"ds-pill-badge\"><svg viewBox=\"0 0 40 40\" width=\"52\" height=\"52\"><path d=\"M20 3l5 10.6 11.6 1.4-8.6 8 2.3 11.5L20 28.8 9.7 34.5 12 23 3.4 15l11.6-1.4z\" fill=\"#ffd23a\" stroke=\"#c98a00\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-pill-label\">점수</span><b class=\"ds-pill-val\">80</b></div>",
+      "css": ".ds-pill{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:54px;margin-left:24px;padding:4px 18px 4px 40px;border-radius:99px;background:linear-gradient(#7d4a22,#5c3214);border:4px solid #eab06b;color:#fff6dc;font-family:Jua,system-ui,sans-serif;box-shadow:0 8px 18px rgba(46,62,14,.28)}.ds-pill-badge{position:absolute;left:-20px;top:50%;transform:translateY(-50%)}.ds-pill-label{font-size:16px}.ds-pill-val{font-weight:400;font-size:30px;color:#fff}"
+    },
+    {
+      "name": "Question Sign",
+      "kind": "custom",
+      "refersTo": "question-sign",
+      "description": "화면 위 나무 간판 문제판",
+      "html": "<div class=\"ds-sign\"><div class=\"ds-sign-q\">7 × 8 = ?</div></div>",
+      "css": ".ds-sign{padding:10px;border-radius:36px;background:linear-gradient(#e7a35c,#b66d2d);border:3px solid #6a3a18;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 8px 18px rgba(46,62,14,.28)}.ds-sign-q{border-radius:26px;background:linear-gradient(#fffaf0,#fbecc4);text-align:center;color:#d61f4f;font:64px/1 Jua,system-ui,sans-serif;padding:.2em .3em .14em;text-shadow:0 3px 0 rgba(158,18,53,.22)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "맑은 날 농장 마당",
+    "overview": "화면 전체가 농장 풍경이고, 나무 간판·울타리 흙밭·모자 쓴 두더지가 게임 부품이 된다. 교실 낮 시간에 쓰므로 밝은 화면 하나만 둔다.",
+    "keyCharacteristics": ["나무·흙·크림·풀잎 재료", "Jua 한 글꼴", "도톰한 장난감 같은 두께", "구멍마다 다른 두더지 친구"],
+    "rules": [
+      { "name": "빨강은 숫자에만", "body": "Berry는 곱셈 문제, 정답 숫자, 점수에만 쓴다.", "section": "colors" },
+      { "name": "윤곽선은 나무껍질 색", "body": "나무·크림 부품의 테두리는 검정 대신 Bark.", "section": "colors" }
+    ],
+    "dos": ["새 화면도 농장 재료로 만든다", "숫자는 크게, Berry로", "아이콘은 굵은 윤곽선의 직접 그린 SVG"],
+    "donts": ["회색 글자와 평면 흰 카드", "이모지 아이콘", "Berry를 장식에"]
+  }
+}
